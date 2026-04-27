@@ -1,0 +1,50 @@
+# Phần 1 - Phân tích logic
+
+## 1. Sai điều kiện giá
+Hàm đang dùng:
+
+`findByCategoryAndPriceLessThan(...)`
+
+- `LessThan` nghĩa là `< maxPrice`
+- Yêu cầu nghiệp vụ là `<= maxPrice`
+
+=> Sản phẩm có giá đúng bằng mức khách nhập sẽ bị loại.
+
+**Ví dụ test case**
+
+| category | price | stockQuantity |
+|----------|------:|--------------:|
+| Điện thoại | 10000000 | 5 |
+
+Tìm với:
+
+- category = `Điện thoại`
+- maxPrice = `10000000`
+
+Kết quả mong muốn: Có sản phẩm trên
+Code cũ: Không trả về.
+
+---
+
+## 2. Thiếu điều kiện còn hàng
+Hàm hiện tại không kiểm tra:
+
+`stockQuantity > 0`
+
+=> Sản phẩm hết hàng vẫn xuất hiện.
+
+**Ví dụ test case**
+
+| category | price | stockQuantity |
+|----------|------:|--------------:|
+| Điện thoại | 9000000 | 0 |
+
+Tìm với:
+
+- category = `Điện thoại`
+- maxPrice = `10000000`
+
+Kết quả mong muốn: Không hiển thị
+Code cũ: Vẫn trả về sản phẩm này.
+
+---
